@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# MacOS
+.DS_Store
+
+# Excel Reformator specific
+backend/uploads/
+backend/processed/
+*.xlsx
+!backend/static/
+!backend/templates/
+
+# VS Code
+.vscode/
+
+# Brain/Artifacts (if inside repo, but usually outside. user path shows it's outside)

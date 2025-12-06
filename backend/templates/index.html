@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Reformator | Premium Tools</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Excel Reformator</h1>
+            <p class="subtitle">Transform your data with precision.</p>
+        </header>
+
+        <main class="card">
+            <form id="uploadForm">
+                <div class="upload-area" id="dropZone">
+                    <div class="icon-container">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Upload Excel File</h3>
+                    <p>Drag & drop or <span class="browse-btn">browse</span></p>
+                    <input type="file" id="fileInput" name="file" accept=".xlsx, .xls" hidden>
+                    <div class="file-info" id="fileInfo"></div>
+                </div>
+
+                <div class="controls">
+                    <div class="form-group">
+                        <label for="brandSelect">Select Brand</label>
+                        <div class="select-wrapper">
+                            <select id="brandSelect" name="brand" required>
+                                <option value="" disabled selected>Choose a brand...</option>
+                                <option value="T-BASE">T-BASE</option>
+                                <option value="STRIDE">STRIDE</option>
+                                <option value="MUFTI">MUFTI</option>
+                                <option value="USPA">U.S. POLO ASSN.</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden" id="seasonGroup">
+                        <label for="seasonInput">Season</label>
+                        <input type="text" id="seasonInput" name="season" placeholder="e.g., Summer 2025">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="processBtn">
+                    <span class="btn-text">Process File</span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="loader"></div>
+                </button>
+            </form>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Excel Reformator. Crafted for Excellence.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
